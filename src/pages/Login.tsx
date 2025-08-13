@@ -55,24 +55,34 @@ const Login: React.FC = () => {
 
           <IonCard className="form-card">
             <IonCardContent>
-              <IonItem className="form-item">
+              <IonItem className="form-item" lines="none">
                 <IonIcon icon={mail} slot="start" color="medium" />
                 <IonInput
                   placeholder="tu@email.com"
                   type="email"
                   value={email}
                   onIonInput={(e) => setEmail(e.detail.value!)}
+                  autocomplete="email"
+                  inputmode="email"
+                  autocapitalize="off"
+                  spellcheck={false}
+                  clearInput
                 />
               </IonItem>
               <IonLabel className="field-label">Correo Electrónico</IonLabel>
 
-              <IonItem className="form-item">
+              <IonItem className="form-item" lines="none">
                 <IonIcon icon={lockClosed} slot="start" color="medium" />
                 <IonInput
                   placeholder="Contraseña"
                   type="password"
                   value={password}
                   onIonInput={(e) => setPassword(e.detail.value!)}
+                  autocomplete="current-password"
+                  enterkeyhint="go"
+                  clearInput
+                  autocorrect="off"
+                  autocapitalize="off"
                 />
               </IonItem>
               <IonLabel className="field-label">Contraseña</IonLabel>

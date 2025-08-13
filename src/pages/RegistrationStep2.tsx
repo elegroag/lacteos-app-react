@@ -92,12 +92,16 @@ const RegistrationStep2: React.FC = () => {
                 <IonRow>
                   <IonCol size="12">
                     <IonLabel className="field-label">Teléfono de Contacto *</IonLabel>
-                    <IonItem className="form-item">
+                    <IonItem className="form-item" lines="none">
                       <IonIcon icon={call} slot="start" color="medium" />
                       <IonInput
                         placeholder="+57 300 123 4567"
                         value={formData.phone}
                         onIonInput={(e) => handleInputChange("phone", e.detail.value!)}
+                        inputmode="tel"
+                        autocomplete="tel"
+                        enterkeyhint="next"
+                        clearInput
                       />
                     </IonItem>
                   </IonCol>
@@ -106,13 +110,19 @@ const RegistrationStep2: React.FC = () => {
                 <IonRow>
                   <IonCol size="12">
                     <IonLabel className="field-label">Correo Electrónico *</IonLabel>
-                    <IonItem className="form-item">
+                    <IonItem className="form-item" lines="none">
                       <IonIcon icon={mail} slot="start" color="medium" />
                       <IonInput
                         placeholder="tu@email.com"
                         type="email"
                         value={formData.email}
                         onIonInput={(e) => handleInputChange("email", e.detail.value!)}
+                        autocomplete="email"
+                        inputmode="email"
+                        autocapitalize="off"
+                        spellcheck={false}
+                        enterkeyhint="next"
+                        clearInput
                       />
                     </IonItem>
                   </IonCol>
@@ -121,13 +131,16 @@ const RegistrationStep2: React.FC = () => {
                 <IonRow>
                   <IonCol size="12">
                     <IonLabel className="field-label">Contraseña *</IonLabel>
-                    <IonItem className="form-item">
+                    <IonItem className="form-item" lines="none">
                       <IonIcon icon={lockClosed} slot="start" color="medium" />
                       <IonInput
                         placeholder="Mínimo 8 caracteres"
                         type={showPassword ? "text" : "password"}
                         value={formData.password}
                         onIonInput={(e) => handleInputChange("password", e.detail.value!)}
+                        autocomplete="new-password"
+                        enterkeyhint="next"
+                        clearInput
                       />
                       <IonIcon
                         icon={showPassword ? eyeOff : eye}
@@ -142,13 +155,16 @@ const RegistrationStep2: React.FC = () => {
                 <IonRow>
                   <IonCol size="12">
                     <IonLabel className="field-label">Confirmar Contraseña *</IonLabel>
-                    <IonItem className="form-item">
+                    <IonItem className="form-item" lines="none">
                       <IonIcon icon={lockClosed} slot="start" color="medium" />
                       <IonInput
                         placeholder="Repite tu contraseña"
                         type={showConfirmPassword ? "text" : "password"}
                         value={formData.confirmPassword}
                         onIonInput={(e) => handleInputChange("confirmPassword", e.detail.value!)}
+                        autocomplete="new-password"
+                        enterkeyhint="done"
+                        clearInput
                       />
                       <IonIcon
                         icon={showConfirmPassword ? eyeOff : eye}

@@ -1,7 +1,8 @@
-import type React from "react"
-import { Redirect, Route } from "react-router-dom"
+import React, { useEffect } from "react"
+import { Route, Redirect } from "react-router-dom"
 import { IonApp, IonRouterOutlet, setupIonicReact } from "@ionic/react"
 import { IonReactRouter } from "@ionic/react-router"
+import { Capacitor } from "@capacitor/core"
 
 /* Core CSS required for Ionic components to work properly */
 import "@ionic/react/css/core.css"
@@ -27,31 +28,43 @@ import RegistrationStep1 from "./pages/RegistrationStep1"
 import RegistrationStep2 from "./pages/RegistrationStep2"
 import Login from "./pages/Login"
 import Dashboard from "./pages/Dashboard"
+import AndroidBackHandler from "./components/AndroidBackHandler"
 
-setupIonicReact()
+// Forzar modo Material Design (Android) y mantener animaciones y ripple
+setupIonicReact({ mode: "md", animated: true, rippleEffect: true })
 
-const App: React.FC = () => (
-  <IonApp>
-    <IonReactRouter>
-      <IonRouterOutlet>
-        <Route exact path="/login">
-          <Login />
-        </Route>
-        <Route exact path="/register/step1">
-          <RegistrationStep1 />
-        </Route>
-        <Route exact path="/register/step2">
-          <RegistrationStep2 />
-        </Route>
-        <Route exact path="/dashboard">
-          <Dashboard />
-        </Route>
-        <Route exact path="/">
-          <Redirect to="/login" />
-        </Route>
-      </IonRouterOutlet>
-    </IonReactRouter>
-  </IonApp>
-)
+const App: React.FC = () => {
+  // Ajustes de StatusBar en Android (si el plugin está disponible)
+  useEffect(() => {
+    if (Capacitor.getPlatform() === "android") {
+      ;(async () => {
+        try {
+          const mod: any = await import("@capacitor/status-bar")
+          await mod.StatusBar.setOverlaysWebView({ overlay: false })
+          // Fondo acorde al primary shade, texto claro para buen contraste
+          await mod.StatusBar.setBackgroundColor({ color: "#238a3e" })
+          await mod.StatusBar.setStyle({ style: mod.Style.Light })
+        } catch {
+          // Plugin no instalado: continuar sin bloquear
+        }
+      })()
+    }
+  }, [])
+
+  return (
+    <IonApp>
+      <IonReactRouter>
+        <AndroidBackHandler />
+        <IonRouterOutlet>
+          <Route exact path="/login" component={Login} />
+          <Route exact path="/register/step1" component={RegistrationStep1} />
+          <Route exact path="/register/step2" component={RegistrationStep2} />
+          <Route exact path="/dashboard" component={Dashboard} />
+          <Route exact path="/" render={() => <Redirect to="/login" />} />
+        </IonRouterOutlet>
+      </IonReactRouter>
+    </IonApp>
+  )
+}
 
 export default App

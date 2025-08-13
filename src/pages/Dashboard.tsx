@@ -25,7 +25,7 @@ const Dashboard: React.FC = () => {
   return (
     <IonPage>
       <IonHeader>
-        <IonToolbar color="success">
+        <IonToolbar color="light">
           <IonTitle>Dashboard - Proveedores Lácteos</IonTitle>
         </IonToolbar>
       </IonHeader>
@@ -77,7 +77,7 @@ const Dashboard: React.FC = () => {
             </IonCardHeader>
             <IonCardContent>
               <IonList>
-                <IonItem button>
+                <IonItem button lines="none" detail={false}>
                   <IonIcon icon={person} slot="start" color="success" />
                   <IonLabel>
                     <h2>Mi Perfil</h2>
@@ -85,7 +85,7 @@ const Dashboard: React.FC = () => {
                   </IonLabel>
                 </IonItem>
 
-                <IonItem button>
+                <IonItem button lines="none" detail={false}>
                   <IonIcon icon={business} slot="start" color="success" />
                   <IonLabel>
                     <h2>Mi Establecimiento</h2>
@@ -93,7 +93,7 @@ const Dashboard: React.FC = () => {
                   </IonLabel>
                 </IonItem>
 
-                <IonItem button>
+                <IonItem button lines="none" detail={false}>
                   <IonIcon icon={add} slot="start" color="success" />
                   <IonLabel>
                     <h2>Agregar Producto</h2>
@@ -101,7 +101,7 @@ const Dashboard: React.FC = () => {
                   </IonLabel>
                 </IonItem>
 
-                <IonItem button>
+                <IonItem button lines="none" detail={false}>
                   <IonIcon icon={statsChart} slot="start" color="success" />
                   <IonLabel>
                     <h2>Reportes</h2>

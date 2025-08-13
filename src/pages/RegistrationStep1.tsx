@@ -78,12 +78,14 @@ const RegistrationStep1: React.FC = () => {
               <IonGrid>
                 <IonRow>
                   <IonCol size="12">
-                    <IonItem className="form-item">
+                    <IonItem className="form-item" lines="none">
                       <IonIcon icon={person} slot="start" color="medium" />
                       <IonInput
                         placeholder="Ingresa tu nombre completo"
                         value={formData.fullName}
                         onIonInput={(e) => handleInputChange("fullName", e.detail.value!)}
+                        autocapitalize="words"
+                        clearInput
                       />
                     </IonItem>
                     <IonLabel className="field-label">Nombre Completo *</IonLabel>
@@ -92,12 +94,15 @@ const RegistrationStep1: React.FC = () => {
 
                 <IonRow>
                   <IonCol size="12">
-                    <IonItem className="form-item">
+                    <IonItem className="form-item" lines="none">
                       <IonIcon icon={card} slot="start" color="medium" />
                       <IonInput
                         placeholder="Número de cédula o documento"
                         value={formData.idNumber}
                         onIonInput={(e) => handleInputChange("idNumber", e.detail.value!)}
+                        inputmode="numeric"
+                        enterkeyhint="next"
+                        clearInput
                       />
                     </IonItem>
                     <IonLabel className="field-label">Número de Identificación *</IonLabel>
@@ -106,12 +111,15 @@ const RegistrationStep1: React.FC = () => {
 
                 <IonRow>
                   <IonCol size="12">
-                    <IonItem className="form-item">
+                    <IonItem className="form-item" lines="none">
                       <IonIcon icon={business} slot="start" color="medium" />
                       <IonInput
                         placeholder="Ej: Finca Los Alpes"
                         value={formData.farmName}
                         onIonInput={(e) => handleInputChange("farmName", e.detail.value!)}
+                        autocapitalize="words"
+                        enterkeyhint="next"
+                        clearInput
                       />
                     </IonItem>
                     <IonLabel className="field-label">Nombre de la Finca/Establecimiento *</IonLabel>
@@ -120,12 +128,14 @@ const RegistrationStep1: React.FC = () => {
 
                 <IonRow>
                   <IonCol size="12">
-                    <IonItem className="form-item">
+                    <IonItem className="form-item" lines="none">
                       <IonIcon icon={location} slot="start" color="medium" />
                       <IonInput
                         placeholder="Dirección de la finca"
                         value={formData.address}
                         onIonInput={(e) => handleInputChange("address", e.detail.value!)}
+                        autocapitalize="words"
+                        clearInput
                       />
                       <IonIcon icon={location} slot="end" color="success" />
                     </IonItem>
@@ -149,12 +159,16 @@ const RegistrationStep1: React.FC = () => {
 
                 <IonRow>
                   <IonCol size="12">
-                    <IonItem className="form-item">
+                    <IonItem className="form-item" lines="none">
                       <IonIcon icon={call} slot="start" color="medium" />
                       <IonInput
                         placeholder="+57 300 123 4567"
                         value={formData.phone}
                         onIonInput={(e) => handleInputChange("phone", e.detail.value!)}
+                        inputmode="tel"
+                        autocomplete="tel"
+                        enterkeyhint="next"
+                        clearInput
                       />
                     </IonItem>
                     <IonLabel className="field-label">Teléfono de Contacto *</IonLabel>
@@ -163,13 +177,19 @@ const RegistrationStep1: React.FC = () => {
 
                 <IonRow>
                   <IonCol size="12">
-                    <IonItem className="form-item">
+                    <IonItem className="form-item" lines="none">
                       <IonIcon icon={mail} slot="start" color="medium" />
                       <IonInput
                         placeholder="tu@email.com"
                         type="email"
                         value={formData.email}
                         onIonInput={(e) => handleInputChange("email", e.detail.value!)}
+                        autocomplete="email"
+                        inputmode="email"
+                        autocapitalize="off"
+                        spellcheck={false}
+                        enterkeyhint="done"
+                        clearInput
                       />
                     </IonItem>
                     <IonLabel className="field-label">Correo Electrónico *</IonLabel>
