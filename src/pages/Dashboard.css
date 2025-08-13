@@ -64,3 +64,37 @@
   margin: 0;
   font-size: 14px;
 }
+
+/* Footer TabBar con indicador de estado a la derecha */
+.tabbar-with-status .status-indicator {
+  margin-left: auto; /* empuja el indicador a la derecha */
+  pointer-events: none; /* no interactivo */
+}
+
+.tabbar-with-status .status-indicator ion-label {
+  font-size: 12px;
+}
+
+/* Animación sutil para "conectando" */
+.connecting-icon {
+  animation: pulse-conn 1.2s ease-in-out infinite;
+}
+
+.connecting-spinner {
+  margin-left: 6px;
+}
+
+@keyframes pulse-conn {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.6;
+    transform: scale(0.96);
+  }
+}

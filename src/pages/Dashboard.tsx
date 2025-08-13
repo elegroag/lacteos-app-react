@@ -17,9 +17,13 @@ import {
   IonItem,
   IonLabel,
   IonList,
+  IonFooter,
+  IonTabBar,
+  IonTabButton,
 } from "@ionic/react"
-import { person, business, statsChart, notifications, add, checkmarkCircle, timeOutline } from "ionicons/icons"
+import { person, business, statsChart, notifications, add, checkmarkCircle, timeOutline, home, cube } from "ionicons/icons"
 import "./Dashboard.css"
+import ConnectionStatusIcon from "../components/ConnectionStatusIcon"
 
 const Dashboard: React.FC = () => {
   return (
@@ -132,6 +136,27 @@ const Dashboard: React.FC = () => {
           </IonCard>
         </div>
       </IonContent>
+
+      {/* Footer Tab Navigation con indicador de conexión a la derecha */}
+      <IonFooter className="dashboard-footer">
+        <IonTabBar slot="bottom" className="tabbar-with-status">
+          <IonTabButton tab="home" href="#">
+            <IonIcon icon={home} />
+            <IonLabel>Inicio</IonLabel>
+          </IonTabButton>
+          <IonTabButton tab="productos" href="#">
+            <IonIcon icon={cube} />
+            <IonLabel>Productos</IonLabel>
+          </IonTabButton>
+          <IonTabButton tab="reportes" href="#">
+            <IonIcon icon={statsChart} />
+            <IonLabel>Reportes</IonLabel>
+          </IonTabButton>
+          <IonTabButton className="status-indicator" tab="status" disabled>
+            <ConnectionStatusIcon />
+          </IonTabButton>
+        </IonTabBar>
+      </IonFooter>
     </IonPage>
   )
 }
